@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose-deep:   #c2185b;
+      --rose-mid:    #e91e8c;
+      --rose-light:  #f8bbd0;
+      --rose-pastel: #fce4ec;
+      --rose-glow:   #ff80ab;
+      --white:       #ffffff;
+      --black:       #1a1a1a;
+      --text-soft:   #4a1530;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--rose-pastel);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ── PORTADA ── */
+    .portada {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* fondo degradado animado */
+    .portada::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f48fb1, #e91e8c, #ad1457, #f06292, #ff80ab, #f48fb1);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* burbujas decorativas */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      animation: float linear infinite;
+      z-index: 0;
+    }
+    .bubble:nth-child(1)  { width:120px; height:120px; left:5%;  top:10%; animation-duration:12s; }
+    .bubble:nth-child(2)  { width: 70px; height: 70px; left:80%; top:20%; animation-duration: 9s; animation-delay:-3s; }
+    .bubble:nth-child(3)  { width: 90px; height: 90px; left:60%; top:70%; animation-duration:14s; animation-delay:-6s; }
+    .bubble:nth-child(4)  { width: 50px; height: 50px; left:20%; top:80%; animation-duration:10s; animation-delay:-2s; }
+    .bubble:nth-child(5)  { width:160px; height:160px; left:75%; top:5%;  animation-duration:16s; animation-delay:-8s; }
+
+    @keyframes float {
+      0%   { transform: translateY(0)   rotate(0deg); opacity:.8; }
+      50%  { transform: translateY(-40px) rotate(180deg); opacity:.5; }
+      100% { transform: translateY(0)   rotate(360deg); opacity:.8; }
+    }
+
+    /* contenido portada */
+    .portada-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .label-portafolio {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      margin-bottom: .6rem;
+    }
+
+    .titulo-grande {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      text-shadow: 0 4px 30px rgba(0,0,0,.25);
+      margin-bottom: .4rem;
+    }
+
+    .especialidad {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 300;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 1.6rem;
+    }
+
+    .autor {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--white);
+      margin-bottom: 2.4rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,.2);
+    }
+
+    /* redes sociales */
+    .redes {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .red-link {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+      background: rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.4);
+      color: var(--white);
+      padding: .55rem 1.2rem;
+      border-radius: 50px;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: background .25s, transform .2s;
+    }
+
+    .red-link:hover {
+      background: rgba(255,255,255,.35);
+      transform: translateY(-2px);
+    }
+
+    .red-link svg { flex-shrink: 0; }
+
+    /* ola decorativa de transición */
+    .wave {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+      z-index: 1;
+    }
+
+    /* ── CONTENEDOR CARDS ── */
+    .cards-section {
+      background: var(--white);
+      padding: 4rem 2rem 5rem;
+    }
+
+    .cards-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--rose-deep);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.6rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--rose-pastel);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--rose-light);
+      box-shadow: 0 4px 20px rgba(194,24,91,.1);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(194,24,91,.2);
+    }
+
+    /* mitad superior: imagen */
+    .card-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--rose-light);
+      transition: transform .4s ease;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.05);
+    }
+
+    /* contenedor imagen con overflow oculto para el zoom */
+    .card-img-wrap {
+      overflow: hidden;
+      height: 170px;
+      flex-shrink: 0;
+    }
+
+    /* mitad inferior: contenido */
+    .card-body {
+      padding: 1.1rem 1.3rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      flex: 1;
+    }
+
+    .card-numero {
+      font-size: .68rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      font-weight: 500;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--black);
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: .82rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .btn-ver {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--rose-mid), var(--rose-deep));
+      color: var(--white);
+      font-size: .8rem;
+      font-weight: 500;
+      padding: .48rem 1.2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: .05em;
+      transition: opacity .2s, transform .2s;
+      align-self: flex-start;
+      margin-top: .2rem;
+    }
+
+    .btn-ver:hover {
+      opacity: .88;
+      transform: scale(1.04);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(135deg, #ad1457, #c2185b);
+      color: rgba(255,255,255,.9);
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+    }
+
+    .footer-item { display: flex; flex-direction: column; gap: .2rem; }
+
+    .footer-label {
+      font-size: .65rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+
+    .footer-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--white);
+    }
+
+    .footer-copy {
+      font-size: .75rem;
+      color: rgba(255,255,255,.5);
+      margin-top: .5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ PORTADA ══ -->
+  <header class="portada">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <div class="portada-content">
+      <p class="label-portafolio">Portafolio</p>
+      <h1 class="titulo-grande">Cultura Digital 2</h1>
+      <p class="especialidad">Inteligencia Artificial</p>
+      <p class="autor">Darini JG</p>
+
+      <div class="redes">
+        <a class="red-link" href="https://www.instagram.com/darini_jimenez" target="_blank" rel="noopener">
+          <!-- Instagram icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          darini_jimenez
+        </a>
+      </div>
+    </div>
+
+    <!-- ola de transición -->
+    <div class="wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ══ CARDS ══ -->
+  <section class="cards-section">
+    <h2>Mis Tareas</h2>
+    <div class="cards-grid">
+
+      <!-- Tarea 01 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80"
+            alt="Introducción a la IA"/>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">Tarea 01</span>
+          <h3>El padre del internet</h3>
+          <p>Tim Berners Lee es considerado el padre del internet, creador de la www.</p>
+          <button class="btn-ver">Ver tarea</button>
+        </div>
+      </div>
+
+      <!-- Tarea 02 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
+            alt="Machine Learning"/>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">Tarea 02</span>
+          <h3>Lenguajes de diseños y progamacion</h3>
+          <p>Exiaten diferentes lenguajes , cada uno con un enfoque especifico, existen lenguajes de diseño, maquetacion y lenguajes de programacion.</p>
+          <button class="btn-ver">Ver tarea</button>
+        </div>
+      </div>
+
+      <!-- Tarea 03 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+            alt="Redes Neuronales"/>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">Tarea 03</span>
+          <h3>Redes Neuronales</h3>
+          <p>Arquitectura de redes neuronales artificiales inspiradas en el funcionamiento del cerebro humano.</p>
+          <button class="btn-ver">Ver tarea</button>
+        </div>
+      </div>
+
+      <!-- Tarea 04 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80"
+            alt="Ética en la IA"/>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">Tarea 04</span>
+          <h3>Ética en la IA</h3>
+          <p>Análisis de implicaciones éticas, sesgos algorítmicos y responsabilidad en el desarrollo de IA.</p>
+          <button class="btn-ver">Ver tarea</button>
+        </div>
+      </div>
+
+      <!-- Tarea 05 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80"
+            alt="Procesamiento de Lenguaje"/>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">Tarea 05</span>
+          <h3>Procesamiento de Lenguaje</h3>
+          <p>Estudio del NLP: cómo las computadoras comprenden y generan lenguaje humano.</p>
+          <button class="btn-ver">Ver tarea</button>
+        </div>
+      </div>
+
+      <!-- Tarea 06 -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80"
+            alt="Visión por Computadora"/>
+        </div>
+        <div class="card-body">
+          <span class="card-numero">Tarea 06</span>
+          <h3>Visión por Computadora</h3>
+          <p>Técnicas para que las máquinas interpreten imágenes y video mediante modelos de IA.</p>
+          <button class="btn-ver">Ver tarea</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-item">
+        <span class="footer-label">Escuela</span>
+        <span class="footer-value">CBTis 144</span>
+      </div>
+      <div class="footer-item">
+        <span class="footer-label">Especialidad</span>
+        <span class="footer-value">Inteligencia Artificial</span>
+      </div>
+      <div class="footer-item">
+        <span class="footer-label">Alumna</span>
+        <span class="footer-value">Flor Darini Jiménez Gordillo</span>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 · Cultura Digital 2 · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
